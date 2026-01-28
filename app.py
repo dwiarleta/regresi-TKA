@@ -44,4 +44,7 @@ if st.button("Prediksi Nilai TKA"):
 
     prediksi = model.predict(data_baru)
 
-    st.success(f"📊 Prediksi Nilai TKA: **{prediksi[0]:.0f}**")
+    # Pastikan prediksi minimal 0 dan maksimal 100
+    prediksi_terbatas = max(0, min(float(prediksi[0]), 100))
+
+    st.success(f"📊 Prediksi Nilai TKA: **{prediksi_terbatas:.0f}**")
